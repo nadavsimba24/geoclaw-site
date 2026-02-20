@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geoclaw Hive Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="hero-wrapper">
+      <div>
+        <h1 class="hero-title">Geoclaw Enterprise Hive</h1>
+        <p class="hero-subtitle">
+          Deploy autonomous BI/OSINT agents on Raspberry Pi, Mac, rugged PCs, or cloud VPS—then watch them weave intelligence into a living hive map. Inspired by the installation flow of OpenClaw, restyled in Bloomberg-terminal reds with a retro-future glow.
+        </p>
+        <div class="cta-group">
+          <button class="cta red">Install on Edge Device</button>
+          <button class="cta">Launch on Cloud / VPS</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/img/platform-screenshot.png" alt="Geoclaw hive hero" />
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="highlights">
+    <h2>Signal Boosts</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Edge Ready</h3>
+        <p>Boots on Pi 4, fanless mini PCs, or kiosks. Offline-first—syncs when back online.</p>
+      </div>
+      <div class="card">
+        <h3>Hive Intelligence</h3>
+        <p>Every bee pins intel to the hive map, revealing patterns, hot zones, and timelines.</p>
+      </div>
+      <div class="card">
+        <h3>Skill Fabric</h3>
+        <p>Drop a Python file in <code>skills/</code>; Geoclaw auto-loads it as a callable tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <h2>Install Paths</h2>
+    <div class="install-tabs">
+      <div class="tab-buttons">
+        <button class="active" data-tab="edge">Edge Devices</button>
+        <button data-tab="cloud">Cloud / VPS</button>
+        <button data-tab="enterprise">Enterprise Hive</button>
+      </div>
+      <div class="tab-panel active" id="edge">
+        <p>Spin up a bee on Raspberry Pi, Mac, or Windows tablet.</p>
+        <div class="code-block">
+          curl -L https://raw.githubusercontent.com/nadavsimba24/geoclaw-enterprise/main/install.sh -o install.sh<br />
+          chmod +x install.sh && ./install.sh --minimal<br />
+          python configure.py<br />
+          OPENAI_MODEL=gpt-4o-mini python main.py --skills-dir skills/forager
+        </div>
+        <div class="device-strip">
+          <div class="device">
+            <img src="assets/img/raspberry-pi-edge.jpg" alt="Raspberry Pi" />
+            <p>Field Bee Kit (Pi 4 + LTE)</p>
+          </div>
+          <div class="device">
+            <img src="assets/img/device_mac.svg" alt="MacBook" />
+            <p>Ops Console (Mac)</p>
+          </div>
+          <div class="device">
+            <img src="assets/img/device_rugged.svg" alt="Rugged tablet" />
+            <p>Rugged Windows Tablet</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="cloud">
+        <p>Deploy on any VPS or cloud VM with the `install_vps.sh` script.</p>
+        <div class="code-block">
+          git clone https://github.com/nadavsimba24/geoclaw-enterprise.git<br />
+          cd geoclaw-enterprise<br />
+          chmod +x install_vps.sh && ./install_vps.sh<br />
+          source .venv/bin/activate && python configure.py<br />
+          tmux new -s hive "python tui.py --text-only"
+        </div>
+        <p>Need always-on agents? Use the systemd unit in <code>docs/cloud-deploy.md</code>.</p>
+      </div>
+      <div class="tab-panel" id="enterprise">
+        <p>Combine dozens of bees into a hive map with personas + workflows.</p>
+        <div class="code-block">
+          personas/forager.yaml  # tone + mission<br />
+          workflows/hive-map-example.md  # normalization + sync plan<br />
+          python main.py --persona forager --skills-dir skills
+        </div>
+        <img src="assets/img/map_timeline.svg" alt="Hive map timeline" class="map-img" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lightweight">
+    <h2>Ultra-Lightweight Core</h2>
+    <p>Geoclaw is written in under 5,000 lines of Python. It boots on almost anything: Roomba-grade controller cards, Raspberry Pi 4+, old tablets, legacy phones, kiosks, even vacuum robots. Perfect for a world with compute scarcity.</p>
+    <div class="device-strip">
+      <div class="device">
+        <img src="assets/img/device_pi.svg" alt="Raspberry Pi" />
+        <p>Pi 4+ · 2GB RAM → full hive agent</p>
+      </div>
+      <div class="device">
+        <img src="assets/img/device_rugged.svg" alt="Rugged" />
+        <p>Rugged tablet · offline-first ops</p>
+      </div>
+      <div class="device">
+        <img src="assets/img/device_mac.svg" alt="Old phone" />
+        <p>Legacy phone / kiosk · Chat-only persona</p>
+      </div>
+    </div>
+    <div class="code-block">
+      # footprint snapshot
+      4,982 LOC · single CLI loop · no database
+      OPENAI_MODEL=gpt-4o-mini python main.py --skills-dir skills
+    </div>
+  </section>
+
+  <section class="section" id="timeline">
+    <h2>Smart Map Timeline</h2>
+    <p>The hive map fills up in real time. Every bee adds a hex, every report updates the timeline.</p>
+    <div class="timeline">
+      <img src="assets/img/map_timeline.svg" alt="Smart map timeline" />
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <strong>01:20Z – Harbor scout</strong>
+          <p>Forager logs calm seas + patrol sighting, pins to sector 11.</p>
+        </div>
+        <div class="timeline-item">
+          <strong>03:40Z – Field report</strong>
+          <p>Rugged tablet captures photo hash and sensor readings, auto-syncs to hive.</p>
+        </div>
+        <div class="timeline-item">
+          <strong>05:25Z – Drone imagery</strong>
+          <p>OSINT bee ingests aerial map tiles, overlaying them on live dashboard.</p>
+        </div>
+        <div class="timeline-item">
+          <strong>06:00Z – HQ summary</strong>
+          <p>Guardian persona pushes Slack digest of overnight activity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="personas">
+    <h2>Personas & Workflows</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>🐝🌐 Forager</h3>
+        <p>Scans coordinates hourly, keeps reports to 3 bullets, escalates to #hive-alerts.</p>
+      </div>
+      <div class="card">
+        <h3>🛰️ Analyst Bee</h3>
+        <p>Pulls OSINT feeds, correlates across sources, writes daily briefing.</p>
+      </div>
+      <div class="card">
+        <h3>🛡️ Guardian</h3>
+        <p>Monitors facility uptime, sensors, cameras. Triggers sirens when thresholds break.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px;">Blueprint: <a href="https://github.com/nadavsimba24/geoclaw-enterprise">GitHub repo</a> · Hive guide in <code>docs/hive-mode.md</code></p>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>FAQ</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>[+] Offline?</h3>
+        <p>Yes. Bees cache findings locally and sync when network returns. Use nightly rsync jobs.</p>
+      </div>
+      <div class="card">
+        <h3>[+] Which models?</h3>
+        <p>Any OpenAI-compatible endpoint. Defaults to gpt-4o-mini but works with Claude/Gemini via adapters.</p>
+      </div>
+      <div class="card">
+        <h3>[+] How to add skills?</h3>
+        <p>Drop a file in <code>skills/</code> with Pydantic schema + handler. See skill README.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="use-cases">
+    <h2>Enterprise Use Cases</h2>
+    <div class="usecase-grid">
+      <div class="card">
+        <img src="assets/img/usecase_finance.jpg" alt="Workflow integrations" class="usecase-img" />
+        <h3>Workflow Integrations</h3>
+        <p>Ready-made claws for enterprise stacks. Each connector can run on edge bees or HQ sentinels.</p>
+        <div class="badge-list">
+          <span class="badge red">Monday</span>
+          <span class="badge cyan">Salesforce</span>
+          <span class="badge gold">Slack</span>
+          <span class="badge red">Discord</span>
+          <span class="badge cyan">Notion</span>
+          <span class="badge gold">SAP</span>
+        </div>
+        <small>Examples: auto-sync tasks, append CRM notes, escalate alerts, file intelligence briefs straight into these systems.</small>
+      </div>
+      <div class="card">
+        <img src="assets/img/usecase_logistics.jpg" alt="Industry ops" class="usecase-img" />
+        <h3>Industry Patterns</h3>
+        <p>Swap personas per sector and let the hive map surface what matters.</p>
+        <div class="badge-list">
+          <span class="badge cyan">Finance</span>
+          <span class="badge gold">Capital Markets</span>
+          <span class="badge red">Logistics</span>
+          <span class="badge cyan">Government</span>
+        </div>
+        <small>
+          - Finance / Capital Markets: tape-reading bees feed treasury dashboards.<br />
+          - Logistics: depot bees monitor uptime + shipment heatmaps.<br />
+          - Government: OSINT sentinels stitch reports into secure map layers.
+        </small>
+      </div>
+      <div class="card">
+        <img src="assets/img/usecase_kiosk.jpg" alt="Info kiosk" class="usecase-img" />
+        <h3>Info Kiosks & Legacy Clients</h3>
+        <p>Install Geoclaw on old Android kiosks, smart displays, even Roomba-grade compute cards. Perfect for public info stands or factory-floor helpers.</p>
+        <small>Less than 5k LOC means we run where full desktops can’t. Voice UI optional.</small>
+      </div>
+      <div class="card">
+        <img src="assets/img/usecase_gov.jpg" alt="Gov operations" class="usecase-img" />
+        <h3>Government & Command</h3>
+        <p>Secure hives for municipal and national mission centers. Blend CCTV, drone feeds, and OSINT into the hive map and alert stack.</p>
+        <small>Works in air-gapped deployments using nightly sync jobs.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="marketplace">
+    <h2>Skill Marketplace</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Geoclaw Skill Vault</h3>
+        <p>Browse and install our curated skill repo. Each card includes persona fit, resource footprint, and install command.</p>
+        <div class="code-block">
+          git clone https://github.com/nadavsimba24/geoclaw-skills.git<br />
+          openclaw skills install dist/geo-map-normalize.skill
+        </div>
+        <small>New drops weekly: map-normalize, hive-memory-log, slack-alert, monday-ops-sync, more.</small>
+      </div>
+      <div class="card">
+        <h3>Import OpenClaw Skills</h3>
+        <p>Already invested in OpenClaw skills? Use our converter to make them Geoclaw-ready in seconds.</p>
+        <div class="code-block">
+          geoclaw skill convert ~/Downloads/openclaw-weather.skill --out skills/
+        </div>
+        <small>Supports metadata, scripts, assets. Auto-updates YAML descriptors so Geoclaw auto-loads them.</small>
+      </div>
+      <div class="card">
+        <h3>Marketplace Roadmap</h3>
+        <p>Coming soon: web marketplace with filters (persona, industry, hardware) + one-click install buttons.</p>
+        <small>Want to publish? Ping <a href="mailto:hive@geoclaw.ai">hive@geoclaw.ai</a> for early access.</small>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Geoclaw Hive · Many claws, one hive mind.</p>
+    <small>Site layout homage: OpenClaw Installer (openclaw.ai) · Palette tweaked to Bloomberg terminal reds with retro fonts.</small>
+    <p><a href="https://github.com/nadavsimba24">GitHub</a> · <a href="mailto:nadavsimba@gmail.com">nadavsimba@gmail.com</a></p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-buttons button');
+    const panels = document.querySelectorAll('.tab-panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

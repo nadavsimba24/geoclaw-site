@@ -1,0 +1,8 @@
+<svg width="400" height="260" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="260" rx="25" fill="#0b141f" stroke="#00f7ff" stroke-width="3" />
+  <rect x="40" y="40" width="320" height="180" rx="15" fill="#172338" />
+  <path d="M60 200 h280" stroke="#00f7ff" stroke-width="4" stroke-linecap="round" />
+  <circle cx="90" cy="80" r="10" fill="#ff006e" />
+  <circle cx="310" cy="80" r="10" fill="#ff006e" />
+  <text x="70" y="230" font-family="IBM Plex Mono" font-size="18" fill="#e2f1ff">Rugged Windows Tablet</text>
+</svg>

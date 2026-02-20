@@ -1,0 +1,8 @@
+<svg width="400" height="260" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="260" rx="20" fill="#101a2d" />
+  <rect x="40" y="60" width="320" height="140" rx="18" fill="#182337" stroke="#00f7ff" stroke-width="2" />
+  <circle cx="80" cy="130" r="18" fill="#0ea5e9" />
+  <circle cx="120" cy="130" r="18" fill="#fcbf49" />
+  <rect x="190" y="110" width="150" height="40" rx="8" fill="#1b2942" stroke="#ffd60a" stroke-width="2" />
+  <text x="70" y="220" font-family="IBM Plex Mono" font-size="18" fill="#e5f2ff">Raspberry Pi Kit</text>
+</svg>

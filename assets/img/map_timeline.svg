@@ -1,0 +1,45 @@
+<svg width="1000" height="450" viewBox="0 0 1000 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071027" />
+      <stop offset="100%" stop-color="#0f1d3a" />
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="450" fill="url(#night)" />
+  <g fill="none" stroke="#0c6e94" stroke-width="0.6" opacity="0.5">
+    <path d="M0 50 h1000" />
+    <path d="M0 100 h1000" />
+    <path d="M0 150 h1000" />
+    <path d="M0 200 h1000" />
+    <path d="M0 250 h1000" />
+    <path d="M0 300 h1000" />
+    <path d="M0 350 h1000" />
+    <path d="M0 400 h1000" />
+    <path d="M100 0 v450" />
+    <path d="M200 0 v450" />
+    <path d="M300 0 v450" />
+    <path d="M400 0 v450" />
+    <path d="M500 0 v450" />
+    <path d="M600 0 v450" />
+    <path d="M700 0 v450" />
+    <path d="M800 0 v450" />
+    <path d="M900 0 v450" />
+  </g>
+  <path d="M120 320 C270 250 400 240 530 280 C640 310 750 260 880 210" fill="none" stroke="#fcbf49" stroke-width="3" stroke-dasharray="12 8" />
+  <g>
+    <circle cx="140" cy="315" r="14" fill="#00f7ff" />
+    <circle cx="280" cy="260" r="14" fill="#ff6d00" />
+    <circle cx="430" cy="245" r="14" fill="#ffd60a" />
+    <circle cx="600" cy="300" r="14" fill="#fb5607" />
+    <circle cx="760" cy="255" r="14" fill="#3a86ff" />
+    <circle cx="890" cy="205" r="14" fill="#ff006e" />
+  </g>
+  <g font-family="IBM Plex Mono" font-size="14" fill="#e0f2ff">
+    <text x="150" y="360">01:20Z – Harbor scout</text>
+    <text x="290" y="210">02:05Z – OSINT ping</text>
+    <text x="440" y="220">03:40Z – Field report</text>
+    <text x="610" y="340">04:10Z – Sensor alert</text>
+    <text x="770" y="220">05:25Z – Drone imagery</text>
+    <text x="900" y="170">06:00Z – HQ summary</text>
+  </g>
+</svg>
