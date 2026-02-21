@@ -57,11 +57,14 @@
       <div class="tab-panel active" id="edge">
         <p>Spin up a bee on Raspberry Pi, Mac, or Windows tablet.</p>
         <div class="code-block">
+          git clone https://github.com/nadavsimba24/geoclaw-enterprise.git<br />
+          cd geoclaw-enterprise<br />
           curl -L https://raw.githubusercontent.com/nadavsimba24/geoclaw-enterprise/main/install.sh -o install.sh<br />
           chmod +x install.sh && ./install.sh --minimal<br />
-          python configure.py<br />
+          python configure.py  # stores YOUR API key (OpenAI/Anthropic/etc.)<br />
           OPENAI_MODEL=gpt-4o-mini python main.py --skills-dir skills/forager
         </div>
+        <small>Make sure to run these commands from inside the cloned repo; <code>python configure.py</code> prompts you for your own API key so nothing is hardcoded.</small>
         <div class="device-strip">
           <div class="device">
             <img src="assets/img/raspberry-pi-edge.jpg" alt="Raspberry Pi" />
@@ -83,7 +86,7 @@
           git clone https://github.com/nadavsimba24/geoclaw-enterprise.git<br />
           cd geoclaw-enterprise<br />
           chmod +x install_vps.sh && ./install_vps.sh<br />
-          source .venv/bin/activate && python configure.py<br />
+          source .venv/bin/activate && python configure.py  # enter your API key once<br />
           tmux new -s hive "python tui.py --text-only"
         </div>
         <p>Need always-on agents? Use the systemd unit in <code>docs/cloud-deploy.md</code>.</p>
